@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Parallel Hearts | GL Drama</title>
+<meta name="description" content="Girls' love drama series from Parallel Hearts. Watch every episode.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23FF3D92' d='M16 29C5 20 2 15 2 10a7 7 0 0 1 14-2 7 7 0 0 1 14 2c0 5-3 10-14 19z'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#0B0609">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600&family=Playfair+Display:ital,wght@0,500;1,500&display=swap" rel="stylesheet">
+<style>
+:root{--black:#0B0609;--wine:#2A0819;--pink:#FF3D92;--blush:#FFDCE9;--muted:#C993AB;--serif:"Playfair Display",Georgia,serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:80px;background:var(--black)}
+body{margin:0;font:400 17px/1.6 "Be Vietnam Pro",sans-serif;color:var(--blush);overflow-x:hidden}
+h1,h2,h3{font-family:var(--serif);font-weight:500;margin:0;line-height:1.08;text-wrap:balance}
+h2{font-size:clamp(36px,6vw,68px);font-style:italic}
+p{margin:0}
+a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--blush);outline-offset:4px}
+nav{position:fixed;inset:0 0 auto;z-index:5;display:flex;align-items:center;gap:28px;padding:0 clamp(18px,4vw,56px);height:68px;background:linear-gradient(var(--black) 30%,transparent)}
+nav a{font-size:15px;text-decoration:none;padding:12px 0}
+nav a:first-child{font:italic 500 22px var(--serif);margin-right:auto;white-space:nowrap}
+nav a:hover{color:var(--pink)}
+.btn{display:inline-flex;align-items:center;min-height:50px;padding:10px 28px;border:1px solid var(--pink);font-weight:600;font-size:16px;text-decoration:none;transition:background .2s,color .2s}
+.btn.full,.btn:hover{background:var(--pink);color:var(--black)}
+.btn.full:hover{background:var(--blush)}
+.actions{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
+
+/* Mở đầu: logo lấp lánh */
+.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;text-align:center;padding:100px 20px 9vh;overflow:hidden;background:radial-gradient(ellipse 60% 55% at 50% 42%,#4A0B2B,transparent)}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+.hero h1{position:absolute;top:39%;left:0;right:0;transform:translateY(-50%)}
+.hero .logo{position:relative;display:block;margin:auto;width:min(88vw,82svh,860px)}
+/* vệt sáng quét ngang mặt chữ */
+.hero .logo::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 42%,rgba(255,255,255,.9) 50%,transparent 58%) 130% 0/260% 100% no-repeat;-webkit-mask:url(logo.webp) center/100% 100%;mask:url(logo.webp) center/100% 100%;animation:shine 5s ease-in-out infinite}
+@keyframes shine{0%,35%{background-position:130% 0}80%,100%{background-position:-30% 0}}
+.hero h1 img{display:block;width:100%;height:auto;filter:drop-shadow(0 0 34px rgba(255,61,146,.35))}
+.hero p{position:relative;z-index:2;max-width:30em;margin-bottom:26px;font-size:18px;text-shadow:0 0 14px var(--black)}
+.hero .actions{position:relative;z-index:2}
+.hero .btn:not(.full){background:var(--black)}
+.hero .btn:not(.full):hover{background:var(--pink)}
+
+section{padding:clamp(80px,12vw,150px) clamp(18px,4vw,56px)}
+.wrap{max-width:1240px;margin:auto}
+
+/* Chọn tâm trạng */
+#mood{background:var(--wine)}
+#mood .wrap{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,90px);align-items:center}
+#moods{display:flex;flex-direction:column;margin-top:34px}
+#moods button{text-align:left;padding:15px 0;font:500 clamp(22px,2.6vw,32px) var(--serif);color:var(--muted);border-bottom:1px solid #5A1F3C;transition:color .2s,padding .25s}
+#moods button:hover,#moods button[aria-pressed=true]{color:var(--blush);padding-left:16px}
+#moods button[aria-pressed=true]{border-color:var(--pink);font-style:italic}
+#pick .line{font:italic 500 23px/1.4 var(--serif);margin:22px 0 4px}
+#pick small{color:var(--muted);font-size:15px}
+
+.thumb{display:block;position:relative;width:100%;padding:0;aspect-ratio:16/9;background:#1A0610;overflow:hidden}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s}
+.thumb:hover img{transform:scale(1.04)}
+.thumb::after{content:"Play";position:absolute;left:0;top:0;padding:8px 18px;background:var(--pink);color:var(--black);font-weight:600;font-size:15px}
+
+/* Các series: so le hai cột */
+#series h2{margin-bottom:clamp(40px,6vw,80px)}
+#list{display:grid;grid-template-columns:1fr 1fr;gap:clamp(48px,6vw,88px) clamp(24px,4vw,64px)}
+#list article:nth-child(even){transform:translateY(72px)}
+#list h3{font-size:clamp(26px,3vw,38px);margin:22px 0 16px}
+.eps{display:flex;flex-wrap:wrap;gap:10px}
+.eps button{min-height:44px;padding:6px 16px;border:1px solid #6B2447;font-size:15px;transition:border-color .2s,background .2s}
+.eps button:hover{border-color:var(--pink);background:var(--wine)}
+.eps span{color:var(--muted);margin-left:8px;font-variant-numeric:tabular-nums}
+
+#end{text-align:center;padding-top:clamp(130px,16vw,220px);background:radial-gradient(ellipse 70% 80% at 50% 100%,#4A0B2B,transparent)}
+#end h2{font-size:clamp(56px,11vw,140px)}
+#end p{margin:20px auto 32px;max-width:32em}
+footer{text-align:center;padding:28px 20px;font-size:14px;color:var(--muted)}
+
+dialog{width:min(1100px,calc(100vw - 24px));max-width:none;padding:0;border:0;background:var(--black);color:var(--blush)}
+dialog::backdrop{background:rgba(11,6,9,.93)}
+#frame{aspect-ratio:16/9;background:#000}
+#frame iframe{width:100%;height:100%;border:0;display:block}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 22px;padding:14px 18px}
+.bar strong{font:italic 500 20px var(--serif);margin-right:auto}
+.bar a,.bar button{min-height:44px;display:inline-flex;align-items:center;padding:0;font-size:15px;text-decoration:underline;text-underline-offset:4px}
+@media(max-width:760px){
+  nav{gap:18px}nav a:first-child{font-size:19px}nav a{font-size:14px}
+  #mood .wrap,#list{grid-template-columns:1fr}
+  #list article:nth-child(even){transform:none}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<nav aria-label="Main"><a href="#top" id="logo"></a><a href="#mood">Tonight</a><a href="#series">Series</a><a data-link="channel">YouTube</a></nav>
+<main>
+<div class="hero" id="top">
+  <canvas id="bling" aria-hidden="true"></canvas>
+  <h1><span class="logo" id="heroLogo"><img src="logo.webp" width="1400" height="957" alt="Parallel Hearts" fetchpriority="high"></span></h1>
+  <p id="tagline"></p>
+  <div class="actions"><button class="btn full" id="latest">Watch the latest</button><a class="btn" data-link="subscribe">Subscribe</a></div>
+</div>
+<section id="mood"><div class="wrap">
+  <div><h2 id="moodTitle"></h2><div id="moods"></div></div>
+  <div id="pick" aria-live="polite"></div>
+</div></section>
+<section id="series"><div class="wrap"><h2 id="seriesTitle"></h2><div id="list"></div></div></section>
+<section id="end"><h2 id="endTitle"></h2><p id="endLine"></p>
+  <div class="actions"><a class="btn full" data-link="subscribe">Subscribe on YouTube</a><a class="btn" data-link="patreon">Join on Patreon</a></div>
+</section>
+</main>
+<footer id="footer"></footer>
+<dialog id="player" aria-labelledby="now">
+  <div id="frame"></div>
+  <div class="bar"><strong id="now"></strong><a id="onYt" target="_blank" rel="noopener">Open on YouTube</a><button id="close">Close</button></div>
+</dialog>
+<script src="content.js"></script>
+<script>
+const C = window.CONTENT, $ = id => document.getElementById(id);
+function el(tag, props = {}, ...kids) {
+  const e = Object.assign(document.createElement(tag), props);
+  e.append(...kids);
+  return e;
+}
+for (const k of ['tagline', 'moodTitle', 'seriesTitle', 'endTitle', 'endLine', 'footer']) $(k).textContent = C[k];
+$('logo').textContent = C.brand.join(' ');
+const links = { channel: C.channelUrl, subscribe: C.channelUrl + '?sub_confirmation=1', patreon: C.patreonUrl };
+document.querySelectorAll('[data-link]').forEach(a => {
+  a.href = links[a.dataset.link]; a.target = '_blank'; a.rel = 'noopener';
+});
+
+function play(s, e) {
+  $('frame').replaceChildren(el('iframe', {
+    src: `https://www.youtube-nocookie.com/embed/${e.id}?autoplay=1&rel=0`,
+    title: `${s.title}, ${e.ep}`, allow: 'autoplay; encrypted-media; picture-in-picture; fullscreen',
+    allowFullscreen: true, referrerPolicy: 'strict-origin-when-cross-origin'
+  }));
+  $('now').textContent = `${s.title}, ${e.ep}`;
+  $('onYt').href = 'https://www.youtube.com/watch?v=' + e.id;
+  $('player').showModal();
+}
+$('close').onclick = () => $('player').close();
+$('player').onclick = ev => { if (ev.target === $('player')) $('player').close(); };
+$('player').onclose = () => $('frame').replaceChildren(); // dừng video khi đóng
+
+function thumb(s, e) {
+  const img = el('img', { alt: '', loading: 'lazy' });
+  const small = `https://i.ytimg.com/vi/${e.id}/hqdefault.jpg`;
+  img.onerror = () => { img.onerror = null; img.src = small; };
+  img.src = `https://i.ytimg.com/vi/${e.id}/maxresdefault.jpg`;
+  const b = el('button', { className: 'thumb', onclick: () => play(s, e) }, img);
+  b.setAttribute('aria-label', `Play ${s.title}, ${e.ep}`);
+  return b;
+}
+const last = s => s.episodes[s.episodes.length - 1];
+$('latest').onclick = () => play(C.series[0], last(C.series[0]));
+
+C.moods.forEach(m => {
+  const s = C.series.find(x => x.key === m.series);
+  const e = s && s.episodes.find(x => x.ep === m.ep);
+  if (!e) return;
+  const b = el('button', { textContent: m.label });
+  b.onclick = () => {
+    for (const x of $('moods').children) x.setAttribute('aria-pressed', String(x === b));
+    $('pick').replaceChildren(thumb(s, e), el('p', { className: 'line', textContent: m.line }),
+      el('small', { textContent: `${s.title}, ${e.ep}, ${e.time}` }));
+  };
+  $('moods').append(b);
+});
+if ($('moods').firstChild) $('moods').firstChild.click();
+
+C.series.forEach(s => {
+  const eps = el('div', { className: 'eps' }, ...s.episodes.map(e =>
+    el('button', { onclick: () => play(s, e) }, e.ep, el('span', { textContent: e.time }))));
+  $('list').append(el('article', {}, thumb(s, last(s)), el('h3', { textContent: s.title }), eps));
+});
+
+// ---------- HIỆU ỨNG LẤP LÁNH ----------
+(() => {
+  const cv = $('bling'), g = cv.getContext('2d'), hero = $('top'), logo = $('heroLogo');
+  const still = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const COLORS = ['255,255,255', '255,220,233', '255,150,195', '255,214,170'];
+  // vị trí các ngôi sao có sẵn trên logo (theo % rộng, cao)
+  const FIXED = [[.038,.272],[.498,.211],[.302,.757],[.826,.631],[.742,.934],[.236,.012]];
+  const rnd = (a, b) => a + Math.random() * (b - a);
+  let W, H, box, dust = [], stars = [], trail = [], visible = true, raf = 0, lastTrail = 0;
+
+  // vẽ sẵn mỗi màu một ngôi sao 4 cánh và một đốm sáng để chạy nhẹ máy
+  const sprites = COLORS.map(c => {
+    const s = document.createElement('canvas'); s.width = s.height = 128;
+    const x = s.getContext('2d'); x.translate(64, 64);
+    const glow = x.createRadialGradient(0, 0, 0, 0, 0, 34);
+    glow.addColorStop(0, `rgba(${c},.75)`); glow.addColorStop(.3, `rgba(${c},.2)`); glow.addColorStop(1, `rgba(${c},0)`);
+    x.fillStyle = glow; x.fillRect(-64, -64, 128, 128);
+    x.fillStyle = `rgb(${c})`; x.beginPath(); x.moveTo(0, -62);
+    for (const [a, b] of [[62,0],[0,62],[-62,0],[0,-62]]) x.bezierCurveTo(0, 0, 0, 0, a, b);
+    x.fill();
+    return s;
+  });
+  function star(x, y, size, alpha, color, turn) {
+    if (alpha <= 0.01) return;
+    g.globalAlpha = Math.min(1, alpha);
+    g.save(); g.translate(x, y); g.rotate(turn); g.drawImage(sprites[color], -size, -size, size * 2, size * 2); g.restore();
+  }
+  const spot = o => { // chọn chỗ mới cho một ngôi sao quanh logo
+    o.x = box.x + rnd(-.06, 1.06) * box.w; o.y = box.y + rnd(-.06, 1.06) * box.h;
+    o.size = rnd(5, 17); o.life = rnd(900, 2200); o.color = Math.floor(rnd(0, 4)); return o;
+  };
+  function resize() {
+    const d = Math.min(devicePixelRatio || 1, 2), a = hero.getBoundingClientRect(), b = logo.getBoundingClientRect();
+    W = a.width; H = a.height; cv.width = W * d; cv.height = H * d; g.setTransform(d, 0, 0, d, 0, 0);
+    box = { x: b.left - a.left, y: b.top - a.top, w: b.width, h: b.height };
+    const now = performance.now();
+    dust = Array.from({ length: Math.round(Math.min(130, W / 9 + 25)) }, () => ({
+      x: rnd(0, W), y: rnd(0, H), r: rnd(.5, 1.9), v: rnd(4, 16), p: rnd(0, 7), s: rnd(1, 3.2), c: Math.floor(rnd(0, 4)) }));
+    stars = Array.from({ length: W < 760 ? 12 : 24 }, () => { const o = spot({}); o.t = now - rnd(0, o.life); return o; });
+    if (still) draw(now);
+  }
+  function draw(t) {
+    g.clearRect(0, 0, W, H); g.globalCompositeOperation = 'lighter';
+    for (const o of dust) { // bụi kim tuyến bay lên
+      const y = still ? o.y : ((o.y - o.v * t / 1000) % H + H) % H;
+      g.globalAlpha = .12 + .75 * Math.pow(.5 + .5 * Math.sin(t / 1000 * o.s + o.p), 3);
+      g.fillStyle = `rgb(${COLORS[o.c]})`;
+      g.beginPath(); g.arc(o.x + Math.sin(t / 2600 + o.p) * 12, y, o.r, 0, 7); g.fill();
+    }
+    FIXED.forEach(([x, y], i) => {
+      const k = Math.pow(.5 + .5 * Math.sin(t / 620 + i * 1.9), 2);
+      star(box.x + x * box.w, box.y + y * box.h, box.w * (.03 + .045 * k), .35 + .65 * k, i % 2 ? 3 : 0, 0);
+    });
+    for (const o of stars) {
+      let q = (t - o.t) / o.life;
+      if (q > 1 && !still) { spot(o); o.t = t; q = 0; }
+      const k = Math.sin(Math.PI * Math.max(0, Math.min(1, q)));
+      star(o.x, o.y, o.size * k, k, o.color, q * .5);
+    }
+    trail = trail.filter(o => t - o.t < 800);
+    for (const o of trail) {
+      const q = Math.max(0, (t - o.t) / 800);
+      star(o.x + o.dx * q, o.y + o.dy * q, o.size * (1 - q), 1 - q, o.color, q);
+    }
+    g.globalAlpha = 1;
+  }
+  function loop(t) { draw(t); raf = visible ? requestAnimationFrame(loop) : 0; }
+  resize();
+  new ResizeObserver(resize).observe(hero);
+  if (still) return;
+  // sao rơi theo con trỏ hoặc ngón tay
+  hero.addEventListener('pointermove', e => {
+    const now = performance.now(); if (now - lastTrail < 35) return; lastTrail = now;
+    const a = hero.getBoundingClientRect();
+    trail.push({ x: e.clientX - a.left, y: e.clientY - a.top, dx: rnd(-30, 30), dy: rnd(10, 60), size: rnd(7, 17), color: Math.floor(rnd(0, 4)), t: now });
+  });
+  // tạm dừng khi cuộn qua để đỡ tốn pin
+  new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible && !raf) raf = requestAnimationFrame(loop); }).observe(hero);
+})();
+</script>
+</body>
+</html>
