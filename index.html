@@ -72,6 +72,20 @@ section{padding:clamp(80px,12vw,150px) clamp(18px,4vw,56px)}
 .eps button:hover{border-color:var(--pink);background:var(--wine)}
 .eps span{color:var(--muted);margin-left:8px;font-variant-numeric:tabular-nums}
 
+/* Nhân vật: mỗi series một cặp chân dung đứng song song */
+[hidden]{display:none!important}
+#cast{background:var(--wine);margin-top:72px}
+#pairs{display:grid;grid-template-columns:1fr 1fr;gap:clamp(56px,7vw,96px) clamp(28px,5vw,80px);margin-top:clamp(36px,5vw,64px)}
+.people{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.person{margin:0}
+.person .pic{aspect-ratio:2/3;overflow:hidden;background:var(--black)}
+.person img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;display:block;transition:transform .7s}
+.person:hover img{transform:scale(1.05)}
+.person h3{font-size:clamp(22px,2.3vw,30px);font-style:italic;margin:16px 0 6px}
+.person p{font-size:15px;line-height:1.5;padding-right:8px}
+.from{margin-top:20px;min-height:44px;padding:0;font-size:15px;text-align:left;text-decoration:underline;text-decoration-color:var(--pink);text-underline-offset:5px}
+.from:hover{color:var(--pink)}
+
 #end{text-align:center;padding-top:clamp(130px,16vw,220px);background:radial-gradient(ellipse 70% 80% at 50% 100%,#4A0B2B,transparent)}
 #end h2{font-size:clamp(56px,11vw,140px)}
 #end p{margin:20px auto 32px;max-width:32em}
@@ -86,14 +100,16 @@ dialog::backdrop{background:rgba(11,6,9,.93)}
 .bar a,.bar button{min-height:44px;display:inline-flex;align-items:center;padding:0;font-size:15px;text-decoration:underline;text-underline-offset:4px}
 @media(max-width:760px){
   nav{gap:18px}nav a:first-child{font-size:19px}nav a{font-size:14px}
-  #mood .wrap,#list{grid-template-columns:1fr}
+  nav a[data-link]{display:none}
+  #cast{margin-top:0}
+  #mood .wrap,#list,#pairs{grid-template-columns:1fr}
   #list article:nth-child(even){transform:none}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-<nav aria-label="Main"><a href="#top" id="logo"></a><a href="#mood">Tonight</a><a href="#series">Series</a><a data-link="channel">YouTube</a></nav>
+<nav aria-label="Main"><a href="#top" id="logo"></a><a href="#mood">Tonight</a><a href="#series">Series</a><a href="#cast" id="castLink" hidden>Characters</a><a data-link="channel">YouTube</a></nav>
 <main>
 <div class="hero" id="top">
   <canvas id="bling" aria-hidden="true"></canvas>
@@ -106,6 +122,7 @@ dialog::backdrop{background:rgba(11,6,9,.93)}
   <div id="pick" aria-live="polite"></div>
 </div></section>
 <section id="series"><div class="wrap"><h2 id="seriesTitle"></h2><div id="list"></div></div></section>
+<section id="cast" hidden><div class="wrap"><h2 id="castTitle"></h2><div id="pairs"></div></div></section>
 <section id="end"><h2 id="endTitle"></h2><p id="endLine"></p>
   <div class="actions"><a class="btn full" data-link="subscribe">Subscribe on YouTube</a><a class="btn" data-link="patreon">Join on Patreon</a></div>
 </section>
@@ -123,7 +140,7 @@ function el(tag, props = {}, ...kids) {
   e.append(...kids);
   return e;
 }
-for (const k of ['tagline', 'moodTitle', 'seriesTitle', 'endTitle', 'endLine', 'footer']) $(k).textContent = C[k];
+for (const k of ['tagline', 'moodTitle', 'seriesTitle', 'castTitle', 'endTitle', 'endLine', 'footer']) $(k).textContent = C[k];
 $('logo').textContent = C.brand.join(' ');
 const links = { channel: C.channelUrl, subscribe: C.channelUrl + '?sub_confirmation=1', patreon: C.patreonUrl };
 document.querySelectorAll('[data-link]').forEach(a => {
@@ -174,6 +191,28 @@ C.series.forEach(s => {
   const eps = el('div', { className: 'eps' }, ...s.episodes.map(e =>
     el('button', { onclick: () => play(s, e) }, e.ep, el('span', { textContent: e.time }))));
   $('list').append(el('article', {}, thumb(s, last(s)), el('h3', { textContent: s.title }), eps));
+});
+
+// ---------- NHÂN VẬT ----------
+(C.cast || []).forEach(group => {
+  const s = C.series.find(x => x.key === group.series);
+  if (!s) return;
+  const people = el('div', { className: 'people' });
+  const pair = el('div', { hidden: true }, people, el('button', {
+    className: 'from', textContent: `Watch ${s.title}`, onclick: () => play(s, s.episodes[0]) }));
+  $('pairs').append(pair);
+  group.people.forEach(p => {
+    const types = ['webp', 'jpg', 'png', 'jpeg'], img = el('img', { alt: p.name });
+    const card = el('figure', { className: 'person', hidden: true }, el('div', { className: 'pic' }, img));
+    if (p.name) card.append(el('h3', { textContent: p.name }));
+    if (p.line) card.append(el('p', { textContent: p.line }));
+    // thử lần lượt các đuôi ảnh; có ảnh thì mới hiện
+    const next = () => { const t = types.shift(); if (t) img.src = `${p.photo}.${t}`; };
+    img.onerror = next;
+    img.onload = () => { card.hidden = pair.hidden = $('cast').hidden = $('castLink').hidden = false; };
+    next();
+    people.append(card);
+  });
 });
 
 // ---------- HIỆU ỨNG LẤP LÁNH ----------

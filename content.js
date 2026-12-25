@@ -57,6 +57,29 @@ window.CONTENT = {
     { label: "A first encounter", line: "One episode in. Be there from the beginning.", series: "plusone", ep: "EP 1A" }
   ],
 
+  // NHÂN VẬT. photo = tên file ảnh, KHÔNG ghi đuôi (.jpg, .png, .webp đều được).
+  // Ví dụ photo: "sadie" thì đưa file sadie.jpg lên GitHub, cùng chỗ với index.html.
+  // Chưa có ảnh thì nhân vật tự ẩn. Ảnh dọc tỉ lệ 2:3 là đẹp nhất.
+  castTitle: "The women",
+  cast: [
+    { series: "swallow", people: [
+      { name: "Sadie Laurent", photo: "sadie", line: "She brought a birthday cake. Her fiancé was in someone else's arms." },
+      { name: "Ashton Veyne", photo: "ashton", line: "Powerful, guarded, and the only one Sadie calls." }
+    ] },
+    { series: "stepmother", people: [
+      { name: "Paige", photo: "paige", line: "Her ex's debts just became her problem." },
+      { name: "Vanessa", photo: "vanessa", line: "Cool, powerful, and she runs the place." }
+    ] },
+    { series: "onenight", people: [
+      { name: "Nadia Wrenford", photo: "nadia", line: "" },
+      { name: "Sabine Avelin", photo: "sabine", line: "" }
+    ] },
+    { series: "plusone", people: [
+      { name: "Daniela \"Dani\" Reyes", photo: "dani", line: "" },
+      { name: "Hanna Hollis", photo: "hanna", line: "" }
+    ] }
+  ],
+
   seriesTitle: "The love stories",
   endTitle: "Stay close.",
   endLine: "Subscribe to catch the next episode, or support the stories on Patreon.",
